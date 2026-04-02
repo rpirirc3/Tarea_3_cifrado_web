@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Historial del usuario</h2>
+    <p class="muted">Solo se muestran registros del usuario autenticado. Los registros inactivos conservan sus fechas pero ya no exponen el contenido sensible.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Token</th>
+                <th>Bits</th>
+                <th>Estado</th>
+                <th>Creacion</th>
+                <th>Lectura</th>
+                <th>Expiracion</th>
+                <th>Inactivacion</th>
+                <th>Texto cifrado</th>
+                <th>Accion</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in registros %}
+            <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.token }}</td>
+                <td>{{ r.bits }}</td>
+                <td>{{ r.estado }}</td>
+                <td>{{ r.fecha_creacion }}</td>
+                <td>{{ r.fecha_lectura or "-" }}</td>
+                <td>{{ r.fecha_expiracion }}</td>
+                <td>{{ r.fecha_inactivacion or "-" }}</td>
+                <td class="small">{{ r.texto_cifrado if r.texto_cifrado else "Oculto / eliminado logicamente" }}</td>
+                <td>
+                    {% if r.estado != 'INACTIVO' %}
+                    <form method="post" action="{{ url_for('inactivar', mensaje_id=r.id) }}" onsubmit="return confirm('Se inactivara este registro. Continuar?');">
+                        <button type="submit" class="danger">Inactivar</button>
+                    </form>
+                    {% else %}
+                    -
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="10">Aun no hay registros.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

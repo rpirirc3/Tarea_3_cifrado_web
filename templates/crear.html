@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Cifrar texto y generar token</h2>
+    <p class="muted">El texto no se puede editar despues de guardarlo. Se usa cifrado asimetrico del servicio con apoyo de cifrado simetrico para permitir textos largos.</p>
+    <form method="post">
+        <label>Texto</label>
+        <textarea name="texto" placeholder="Escribe aqui el contenido a proteger..." required></textarea>
+
+        <div class="grid">
+            <div>
+                <label>Longitud de llave</label>
+                <select name="bits" required>
+                    <option value="2048">2048 bits</option>
+                    <option value="3072">3072 bits</option>
+                    <option value="4096">4096 bits</option>
+                </select>
+            </div>
+            <div>
+                <label>Dias de vencimiento</label>
+                <input type="number" name="vencimiento_dias" min="1" max="30" value="7" required>
+            </div>
+        </div>
+
+        <button type="submit">Cifrar y generar token</button>
+    </form>
+
+    {% if token_generado %}
+    <div class="ok">
+        <strong>Token generado:</strong><br>{{ token_generado }}<br><br>
+        Guardalo o copialo. Solo podra visualizar el texto una sola vez o hasta su vencimiento.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Panel del usuario</h2>
+    <p class="muted">Desde aqui puedes cifrar nuevos textos, revisar tu historial y consultar los eventos de auditoria.</p>
+    <div class="grid">
+        <div class="stat"><strong>Total</strong><br>{{ conteo.total or 0 }}</div>
+        <div class="stat"><strong>Activos</strong><br>{{ conteo.activos or 0 }}</div>
+        <div class="stat"><strong>Usados</strong><br>{{ conteo.usados or 0 }}</div>
+        <div class="stat"><strong>Inactivos</strong><br>{{ conteo.inactivos or 0 }}</div>
+        <div class="stat"><strong>Expirados</strong><br>{{ conteo.expirados or 0 }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Ayuda rapida</h3>
+    <ol>
+        <li>Inicia en la opcion <strong>Cifrar</strong>.</li>
+        <li>Escribe el texto, selecciona la longitud de llave y define los dias de vencimiento.</li>
+        <li>El sistema genera un token unico para compartir.</li>
+        <li>La persona que tenga el token podra usarlo solo una vez desde la opcion <strong>Usar token</strong>.</li>
+        <li>Tu historial y la auditoria te mostraran creacion, lectura, inactivacion e intentos.</li>
+    </ol>
+</div>
+
+<div class="card">
+    <h3>Llaves disponibles en el servicio</h3>
+    <table>
+        <thead>
+            <tr><th>Bits</th><th>Registros de llave</th></tr>
+        </thead>
+        <tbody>
+            {% for item in llaves %}
+            <tr><td>{{ item.bits }}</td><td>{{ item.cantidad }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

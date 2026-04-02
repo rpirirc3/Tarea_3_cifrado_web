@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:760px;margin:auto;">
+    <h2>Usar token</h2>
+    <p class="muted">No necesitas iniciar sesion para usar un token. Si el token ya fue consumido, expiro, esta inactivo o no existe, el sistema solo mostrara el mensaje generico correspondiente.</p>
+    <form method="post">
+        <label>Token</label>
+        <input type="text" name="token" required>
+        <button type="submit">Visualizar texto</button>
+    </form>
+
+    {% if resultado_texto %}
+    <div class="ok">
+        <strong>Texto recuperado:</strong><br><br>
+        <div style="white-space:pre-wrap;">{{ resultado_texto }}</div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

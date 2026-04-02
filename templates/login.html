@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:520px;margin:auto;">
+    <h2>Iniciar sesion</h2>
+    <p class="muted">Solo los usuarios autenticados pueden cifrar y administrar sus textos.</p>
+    <form method="post">
+        <label>Correo</label>
+        <input type="email" name="email" required>
+        <label>Contrasena</label>
+        <input type="password" name="password" required>
+        <button type="submit">Ingresar</button>
+    </form>
+    <p class="small muted">Si aun no tienes cuenta, crea una desde el registro.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title or "Proyecto 3" }}</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#f3f5f7; color:#1f2937; }
+        .topbar { background:#0f4c81; color:white; padding:14px 22px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+        .topbar a { color:white; text-decoration:none; font-weight:bold; margin-left:14px; }
+        .wrap { max-width:1100px; margin:28px auto; padding:0 16px; }
+        .card { background:white; border-radius:14px; padding:24px; box-shadow:0 2px 12px rgba(0,0,0,.08); margin-bottom:20px; }
+        h1,h2,h3 { margin-top:0; }
+        .muted { color:#6b7280; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+        .stat { background:#eef6ff; border-left:6px solid #0f4c81; border-radius:10px; padding:16px; }
+        label { display:block; margin-bottom:6px; font-weight:bold; }
+        input, select, textarea, button { width:100%; padding:12px; border:1px solid #d1d5db; border-radius:10px; font-size:15px; }
+        textarea { min-height:180px; resize:vertical; }
+        button { background:#0f4c81; color:white; border:none; cursor:pointer; font-weight:bold; }
+        button:hover { background:#0c3b64; }
+        .actions { display:flex; gap:10px; flex-wrap:wrap; }
+        .actions a, .btn-link {
+            background:#0f4c81; color:white; text-decoration:none; padding:10px 14px; border-radius:10px; display:inline-block; border:none; cursor:pointer;
+        }
+        table { width:100%; border-collapse:collapse; }
+        th, td { border:1px solid #e5e7eb; padding:10px; text-align:left; vertical-align:top; }
+        th { background:#eff6ff; }
+        .flash { background:#fff7d6; color:#8a6d00; border-radius:10px; padding:12px; margin-bottom:14px; }
+        .ok { background:#ebfff0; color:#166534; border-radius:10px; padding:14px; margin-top:14px; word-break:break-all; }
+        .small { font-size:13px; }
+        .danger { background:#8b1e1e; }
+        .danger:hover { background:#6d1717; }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div><strong>Proyecto 3 - Cifrado web con token</strong></div>
+        <div>
+            {% if session.get("user_id") %}
+                <span>{{ session.get("user_nombre") }}</span>
+                <a href="{{ url_for('panel') }}">Panel</a>
+                <a href="{{ url_for('crear') }}">Cifrar</a>
+                <a href="{{ url_for('historial') }}">Historial</a>
+                <a href="{{ url_for('auditoria') }}">Auditoria</a>
+                <a href="{{ url_for('usar_token') }}">Usar token</a>
+                <a href="{{ url_for('logout') }}">Salir</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Ingresar</a>
+                <a href="{{ url_for('registro') }}">Registro</a>
+                <a href="{{ url_for('usar_token') }}">Usar token</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="wrap">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for msg in messages %}
+                    <div class="flash">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
